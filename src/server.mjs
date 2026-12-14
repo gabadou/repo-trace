@@ -9,6 +9,9 @@ import { fileURLToPath } from 'node:url';
 import { readProject } from './projects.mjs';
 
 const PAGE = fileURLToPath(new URL('../viewer/index.html', import.meta.url));
+// Studio G's fonts, served by name only (no paths from the request).
+const FONTS = new Set(['IBMPlexSerif-500.woff2', 'AtkinsonHyperlegibleNext-200-800.woff2', 'AtkinsonHyperlegibleMono-200-800.woff2']);
+const fontFile = (name) => fileURLToPath(new URL(`../viewer/fonts/${name}`, import.meta.url));
 const KEEP = 20000; // events kept for a page opened late
 
 /**
@@ -58,6 +61,11 @@ export function startServer({ port, source, project = null }) {
         return res.end(html);
       }
       if (path === '/favicon.ico') return res.writeHead(204).end();
+      if (path.startsWith('/fonts/') && FONTS.has(path.slice(7))) {
+        const font = await readFile(fontFile(path.slice(7)));
+        res.writeHead(200, { 'content-type': 'font/woff2', 'cache-control': 'max-age=86400' });
+        return res.end(font);
+      }
       if (path === '/events') {
         res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-store', connection: 'keep-alive' });
         res.write(`retry: 1000\nevent: source\ndata: ${JSON.stringify({ ...source, project: project && { id: project.id, label: project.label } })}\n\n`);

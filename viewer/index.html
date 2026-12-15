@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Repo Trace</title>
+<title>Trace</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 rx=%273%27 fill=%27%231a1a1a%27/%3E%3Crect x=%273%27 y=%276%27 width=%276%27 height=%272%27 fill=%27%23fff%27/%3E%3Crect x=%275%27 y=%279%27 width=%278%27 height=%272%27 fill=%27%23fff%27/%3E%3Crect x=%2711%27 y=%273%27 width=%272%27 height=%272%27 fill=%27%230047bb%27/%3E%3C/svg%3E">
 <script>
   // Theme before paint: the reader's choice, else the system's.
@@ -224,10 +224,10 @@ button.rrow:hover { background: var(--surface-2); }
 </head>
 <body>
 <div class="app" id="shell">
-  <aside class="side" aria-label="Repo Trace">
-    <div class="mark">REPO TRACE<i></i></div>
+  <aside class="side" aria-label="Trace">
+    <div class="mark">TRACE<i></i></div>
     <div class="proj">
-      <span class="proj-name" id="proj-name">Repo Trace</span>
+      <span class="proj-name" id="proj-name">Trace</span>
       <span class="state"><span class="px" id="proj-px"></span><span id="proj-text">Connecting</span></span>
     </div>
     <nav aria-label="Pages">
@@ -274,7 +274,7 @@ button.rrow:hover { background: var(--surface-2); }
     <section class="card empty" id="empty" hidden>
       <h2 id="empty-title">Waiting for the first call</h2>
       <p style="margin:0" id="empty-lead" hidden></p>
-      <p class="muted" style="margin:0">Repo Trace shows every request, and every line your app prints that is a JSON object with a <b>trace</b> key. To see your own steps and outside calls, log one finished call like this:</p>
+      <p class="muted" style="margin:0">Trace shows every request, and every line your app prints that is a JSON object with a <b>trace</b> key. To see your own steps and outside calls, log one finished call like this:</p>
       <pre>console.log(JSON.stringify({ trace: "span", group: "ep_1", name: "write", svc: "claude", ms: 1200, ok: true }))</pre>
       <p class="muted" style="margin:0">Or a start and an end, to see it while it runs. The whole format is in docs/format.md, and lib/trace.ts writes it for you.</p>
     </section>
@@ -743,7 +743,7 @@ function routeTree(routes) {
 function drawRoutes() {
   const el = $('routes');
   const routes = S.routes;
-  if (!routes) { fill(el, h('p', { class: 'pad muted' }, 'No routes: Repo Trace reads them from a Worker\'s code. Its calls still show in Calls.')); return; }
+  if (!routes) { fill(el, h('p', { class: 'pad muted' }, 'No routes: Trace reads them from a Worker\'s code. Its calls still show in Calls.')); return; }
   const { stats, unmatched } = routeStats();
   const assets = routes.find((r) => r.assets);
   const nodes = [...routeTree(routes), ...(assets ? [{ label: 'Static files', depth: 0, node: { path: assets.path, routes: [assets] } }] : [])];
@@ -842,7 +842,7 @@ function since(t) {
 }
 function drawSide(errors) {
   const src = S.source || {};
-  $('proj-name').textContent = src.project ? src.project.label : src.mode === 'demo' ? 'Sample API' : src.label || 'Repo Trace';
+  $('proj-name').textContent = src.project ? src.project.label : src.mode === 'demo' ? 'Sample API' : src.label || 'Trace';
   const on = S.connected;
   $('proj-text').textContent = !on ? 'Not connected: is repo-trace still running?' : src.mode === 'demo' ? 'Sample traffic, played fast' : `Watching ${src.label || 'your API'}`;
   $('proj-px').style.background = on ? 'var(--accent)' : 'var(--ink-muted)';
@@ -863,7 +863,7 @@ function draw() {
   drawSide(errors);
   const page = S.page;
   $('title').textContent = PAGES[page];
-  document.title = `Repo Trace · ${PAGES[page]} · ${$('proj-name').textContent}`;
+  document.title = `Trace · ${PAGES[page]} · ${$('proj-name').textContent}`;
   $('tools').hidden = page !== 'calls';
   $('route-tools').hidden = true;
   for (const id of ['calls', 'routes', 'errors', 'empty']) $(id).hidden = true;
@@ -900,7 +900,7 @@ function draw() {
     $('empty-title').textContent = S.connected ? 'Waiting for the first call' : 'Not connected';
     const lead = $('empty-lead');
     lead.hidden = false;
-    lead.textContent = S.connected ? `Repo Trace is watching ${src.label || 'your API'}. Call your API from your app or with curl: each call shows up here.`
+    lead.textContent = S.connected ? `Trace is watching ${src.label || 'your API'}. Call your API from your app or with curl: each call shows up here.`
       : 'Start your API with repo-trace in front, in your terminal: repo-trace npm run dev';
   } else {
     $('calls').hidden = false;

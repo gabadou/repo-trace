@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Repo Trace: see your local API's calls, live, instead of scrolling the terminal.
+// Trace: see your local API's calls, live, instead of scrolling the terminal.
 //
 //   repo-trace <command…>     run your dev command and watch it (repo-trace npm run dev, repo-trace ./dev.sh)
 //   repo-trace dev [args]     run `wrangler dev` here, with TRACE=1, and watch it
@@ -9,7 +9,7 @@
 // The command is repo-trace, not trace: macOS ships its own /usr/bin/trace, which wins on most PATHs (26 Nov 2026).
 //
 // Options, before the command: --port <n> (default 4400), --open (open the browser), --show (keep trace lines in the
-// terminal). The command runs in this terminal as usual; Repo Trace only reads what it prints.
+// terminal). The command runs in this terminal as usual; Trace only reads what it prints.
 
 import { spawn, execFileSync } from 'node:child_process';
 import { basename, dirname, relative } from 'node:path';
@@ -18,7 +18,7 @@ import { parseLine, lineSplitter, fromWranglerLine, passThrough } from '../src/p
 import { findProjects } from '../src/projects.mjs';
 import { runDemo, DEMO_ROUTES } from '../src/demo.mjs';
 
-const HELP = `Repo Trace: your local API's calls, live, instead of scrolling the terminal.
+const HELP = `Trace: your local API's calls, live, instead of scrolling the terminal.
 
   repo-trace <command…>     run your dev command and watch it:
                               repo-trace npm run dev
@@ -32,7 +32,7 @@ Options, before the command
   --open        open the viewer in the browser
   --show        keep trace lines in the terminal too
 
-The command runs in this terminal as usual. Repo Trace reads the requests it
+The command runs in this terminal as usual. Trace reads the requests it
 prints, and any line of JSON with a "trace" key (docs/format.md). Add it to a
 script to keep it one word away:  "dev:trace": "repo-trace npm run dev"`;
 
@@ -115,7 +115,7 @@ async function main() {
     viewer = await startServer({ port: opt.port, source, project });
   } catch (err) {
     console.error(err.code === 'EADDRINUSE'
-      ? `repo-trace: port ${opt.port} is taken (another Repo Trace?). Try --port ${opt.port + 1}`
+      ? `repo-trace: port ${opt.port} is taken (another Trace?). Try --port ${opt.port + 1}`
       : `repo-trace: ${err.message}`);
     process.exit(1);
   }

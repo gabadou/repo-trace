@@ -50,7 +50,7 @@ function episode(group, label, { fails = false } = {}) {
   return ev;
 }
 
-// The sample API's routes, as Repo Trace would read them from its code.
+// The sample API's routes, as Trace would read them from its code.
 export const DEMO_ROUTES = [
   ['POST', '/v1/devices', 67], ['GET', '/v1/devices/me', 75], ['PATCH', '/v1/devices/me', 76], ['DELETE', '/v1/devices/me', 77],
   ['POST', '/v1/auth/apple', 79], ['GET', '/v1/suggestions', 80], ['GET', '/v1/guests', 81], ['GET', '/v1/memories', 82],

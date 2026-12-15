@@ -1,8 +1,8 @@
-// Repo Trace, the app side: one JSON line per call, written with console.log.
+// Trace, the app side: one JSON line per call, written with console.log.
 // No dependencies; works in Cloudflare Workers, Node, Deno and Bun.
-// Copy this file into your app (or import it once Repo Trace is on npm).
+// Copy this file into your app (or import it once Trace is on npm).
 //
-// What you log is what Repo Trace shows, and in production `wrangler tail` sends it
+// What you log is what Trace shows, and in production `wrangler tail` sends it
 // to whoever runs it. Log names, timings, statuses and costs; never what a
 // user wrote, a prompt, a script or a key.
 
@@ -35,7 +35,7 @@ export interface Span {
 
 let on = true;
 
-/** Turns Repo Trace's lines on or off (for example off in production unless asked). */
+/** Turns Trace's lines on or off (for example off in production unless asked). */
 export function traceOn(value: boolean): void {
   on = value;
 }

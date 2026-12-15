@@ -1,7 +1,7 @@
 {
   "name": "repo-trace",
   "version": "0.1.0",
-  "description": "Your local API's calls as a live waterfall. Part of Studio G's Repo tools, with Repo Atlas.",
+  "description": "Your local API's calls as a live waterfall. One of the Studio G Garage's tools, with Atlas.",
   "keywords": [
     "cloudflare-workers",
     "wrangler",

@@ -1,8 +1,8 @@
-// The projects Repo Trace can open, and the routes each one answers, read from its code.
+// The projects Trace can open, and the routes each one answers, read from its code.
 //
 // A project is a folder with a Wrangler config (wrangler.jsonc, wrangler.json or wrangler.toml), found up to two
 // levels under the root (so ~/Code/learn-fm/api counts). Routes are found with patterns, not a compiler, like
-// Repo Atlas: pathname checks, path segments read from pathname.split('/'), router calls (app.get('/x')), switch cases.
+// Atlas: pathname checks, path segments read from pathname.split('/'), router calls (app.get('/x')), switch cases.
 
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { execFile } from 'node:child_process';
@@ -32,7 +32,7 @@ export function parseJsonc(text) {
   return JSON.parse(out.replace(/,(\s*[}\]])/g, '$1'));
 }
 
-/** The few settings Repo Trace needs from a Wrangler config. */
+/** The few settings Trace needs from a Wrangler config. */
 export function readConfig(text, file) {
   if (file.endsWith('.toml')) {
     const top = text.split(/^\s*\[/m)[0];
@@ -187,7 +187,7 @@ export function routesIn(text) {
   return result.filter((r) => !(r.method === 'ANY' && r.path.endsWith('/*') && paths.has(r.path.slice(0, -2)))).sort((a, b) => a.line - b.line);
 }
 
-// A line Repo Trace reads, written by lib/trace.ts or by hand: { trace: 'span' … } or {"trace":"span" …}.
+// A line Trace reads, written by lib/trace.ts or by hand: { trace: 'span' … } or {"trace":"span" …}.
 const TRACE_LINE = /["']?trace["']?\s*:\s*["'](span|start|group)["']/;
 
 /** Every route of a project, with the file and line it's in. */
@@ -195,7 +195,7 @@ export async function findRoutes(project) {
   return (await readProject(project)).routes;
 }
 
-/** A project's routes, and whether its code logs Repo Trace's lines (`logs`). */
+/** A project's routes, and whether its code logs Trace's lines (`logs`). */
 export async function readProject(project) {
   const start = dirname(join(project.dir, project.main));
   const files = [];

@@ -75,7 +75,7 @@ export function startServer({ port, source, project = null }) {
         return;
       }
       if (!path.startsWith('/api/')) return res.writeHead(404).end('Not found');
-      if (!fromPage(req)) return json(res, 403, { error: 'Only the Repo Trace page can do that' });
+      if (!fromPage(req)) return json(res, 403, { error: 'Only the Trace page can do that' });
       if (path === '/api/routes' && req.method === 'GET') return json(res, 200, { routes: project ? await readRoutes() : null });
       return json(res, 404, { error: 'Not found' });
     } catch (err) {
